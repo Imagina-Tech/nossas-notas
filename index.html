@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossas Notas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <h1 class="logo">Nossas Notas</h1>
+        <p class="subtitle">pando & pacotinha</p>
+    </header>
+
+    <main class="board">
+        <!-- PANDO -->
+        <section class="column" data-owner="pando">
+            <div class="column-header">
+                <div class="avatar pando-avatar">P</div>
+                <h2>Pando</h2>
+            </div>
+            <form class="add-form" data-owner="pando">
+                <input type="text" placeholder="Nova nota..." maxlength="200" autocomplete="off">
+                <button type="submit" aria-label="Adicionar nota">+</button>
+            </form>
+            <ul class="notes-list" data-owner="pando"></ul>
+            <div class="empty-state" data-owner="pando">
+                <span class="empty-icon">&#9998;</span>
+                <p>Nenhuma nota ainda</p>
+            </div>
+        </section>
+
+        <!-- DIVIDER -->
+        <div class="divider" aria-hidden="true">
+            <div class="divider-line"></div>
+            <div class="divider-heart">&hearts;</div>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- PACOTINHA -->
+        <section class="column" data-owner="pacotinha">
+            <div class="column-header">
+                <div class="avatar pacotinha-avatar">p</div>
+                <h2>Pacotinha</h2>
+            </div>
+            <form class="add-form" data-owner="pacotinha">
+                <input type="text" placeholder="Nova nota..." maxlength="200" autocomplete="off">
+                <button type="submit" aria-label="Adicionar nota">+</button>
+            </form>
+            <ul class="notes-list" data-owner="pacotinha"></ul>
+            <div class="empty-state" data-owner="pacotinha">
+                <span class="empty-icon">&#9998;</span>
+                <p>Nenhuma nota ainda</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&hearts; feito com amor</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

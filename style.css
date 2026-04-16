@@ -1,0 +1,604 @@
+/* ===========================
+   NOSSAS NOTAS — Warm Paper
+   ========================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paper warm tones */
+    --bg: #faf6f1;
+    --bg-column: #fffcf8;
+    --border: #e8ddd0;
+    --border-light: #f0e8dc;
+    --text: #3d3225;
+    --text-muted: #9a8b78;
+    --text-light: #c4b5a3;
+
+    /* Pando — warm amber */
+    --pando: #d4883a;
+    --pando-bg: #fef8f0;
+    --pando-light: #f5e6d0;
+    --pando-glow: rgba(212, 136, 58, 0.12);
+
+    /* Pacotinha — soft rose */
+    --pacotinha: #c46b8a;
+    --pacotinha-bg: #fef0f4;
+    --pacotinha-light: #f5d6e0;
+    --pacotinha-glow: rgba(196, 107, 138, 0.12);
+
+    /* Shared */
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(61, 50, 37, 0.06);
+    --shadow-md: 0 4px 16px rgba(61, 50, 37, 0.08);
+    --shadow-lift: 0 8px 30px rgba(61, 50, 37, 0.12);
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Fonts */
+    --font-display: 'Caveat', cursive;
+    --font-body: 'DM Sans', sans-serif;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(212, 136, 58, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(196, 107, 138, 0.04) 0%, transparent 50%);
+}
+
+/* ===========================
+   HEADER
+   ========================= */
+
+.header {
+    text-align: center;
+    padding: 2.5rem 1rem 1rem;
+    user-select: none;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    line-height: 1;
+}
+
+.subtitle {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+    letter-spacing: 2px;
+}
+
+/* ===========================
+   BOARD LAYOUT
+   ========================= */
+
+.board {
+    flex: 1;
+    display: flex;
+    gap: 0;
+    max-width: 960px;
+    width: 100%;
+    margin: 1rem auto 2rem;
+    padding: 0 1rem;
+    align-items: flex-start;
+}
+
+/* ===========================
+   COLUMNS
+   ========================= */
+
+.column {
+    flex: 1;
+    min-width: 0;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background: var(--bg-column);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition);
+}
+
+.column:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* Column header */
+.column-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    user-select: none;
+}
+
+.column-header h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Avatars */
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.pando-avatar {
+    background: linear-gradient(135deg, var(--pando), #e9a35c);
+}
+
+.pacotinha-avatar {
+    background: linear-gradient(135deg, var(--pacotinha), #d88da5);
+}
+
+/* Owner-specific colors */
+[data-owner="pando"] .column-header h2 { color: var(--pando); }
+[data-owner="pacotinha"] .column-header h2 { color: var(--pacotinha); }
+
+/* ===========================
+   ADD FORM
+   ========================= */
+
+.add-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.add-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    font-family: var(--font-body);
+    font-size: 0.925rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.add-form input::placeholder {
+    color: var(--text-light);
+}
+
+.add-form input:focus {
+    border-color: var(--border);
+    box-shadow: 0 0 0 3px rgba(212, 136, 58, 0.08);
+}
+
+[data-owner="pacotinha"] .add-form input:focus {
+    box-shadow: 0 0 0 3px rgba(196, 107, 138, 0.08);
+}
+
+.add-form button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+    line-height: 1;
+}
+
+[data-owner="pando"] .add-form button {
+    background: linear-gradient(135deg, var(--pando), #e9a35c);
+}
+
+[data-owner="pacotinha"] .add-form button {
+    background: linear-gradient(135deg, var(--pacotinha), #d88da5);
+}
+
+.add-form button:hover {
+    transform: scale(1.08);
+    box-shadow: var(--shadow-md);
+}
+
+.add-form button:active {
+    transform: scale(0.95);
+}
+
+/* ===========================
+   NOTES LIST
+   ========================= */
+
+.notes-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+/* Single note item */
+.note-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: #fff;
+    border: 1px solid var(--border-light);
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease,
+        max-height 0.5s ease,
+        padding 0.5s ease,
+        margin 0.5s ease,
+        border-color var(--transition),
+        background var(--transition);
+    max-height: 200px;
+    overflow: hidden;
+    animation: slideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.note-item:hover {
+    border-color: var(--border);
+}
+
+[data-owner="pando"] .note-item:hover {
+    background: var(--pando-glow);
+}
+
+[data-owner="pacotinha"] .note-item:hover {
+    background: var(--pacotinha-glow);
+}
+
+/* Checkbox */
+.note-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    margin-top: 1px;
+    transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.note-checkbox:hover {
+    transform: scale(1.12);
+}
+
+[data-owner="pando"] .note-checkbox:hover {
+    border-color: var(--pando);
+}
+
+[data-owner="pacotinha"] .note-checkbox:hover {
+    border-color: var(--pacotinha);
+}
+
+.note-checkbox:checked {
+    border-color: transparent;
+}
+
+[data-owner="pando"] .note-checkbox:checked {
+    background: var(--pando);
+}
+
+[data-owner="pacotinha"] .note-checkbox:checked {
+    background: var(--pacotinha);
+}
+
+.note-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 7px;
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Note text */
+.note-text {
+    flex: 1;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--text);
+    word-break: break-word;
+    transition: opacity var(--transition), color var(--transition);
+    padding-top: 1px;
+}
+
+/* Delete button */
+.note-delete {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0 0.15rem;
+    opacity: 0;
+    transition: opacity var(--transition), color var(--transition), transform var(--transition);
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 1px;
+}
+
+.note-item:hover .note-delete {
+    opacity: 0.6;
+}
+
+.note-delete:hover {
+    opacity: 1 !important;
+    color: #d44;
+    transform: scale(1.2);
+}
+
+/* Checked state — fade before removal */
+.note-item.checked {
+    opacity: 0.35;
+}
+
+.note-item.checked .note-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+/* Removing animation */
+.note-item.removing {
+    opacity: 0;
+    transform: translateX(30px) scale(0.95);
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-color: transparent;
+}
+
+/* ===========================
+   EMPTY STATE
+   ========================= */
+
+.empty-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-light);
+    user-select: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.empty-state.visible {
+    display: flex;
+}
+
+.empty-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ===========================
+   DIVIDER
+   ========================= */
+
+.divider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 3rem 0.75rem 0;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.divider-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--border), transparent);
+}
+
+.divider-heart {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    opacity: 0.5;
+    animation: heartbeat 3s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+}
+
+/* ===========================
+   FOOTER
+   ========================= */
+
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--text-light);
+    font-size: 0.8rem;
+    user-select: none;
+    letter-spacing: 1px;
+}
+
+/* ===========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 700px) {
+    .header {
+        padding: 1.75rem 1rem 0.5rem;
+    }
+
+    .logo {
+        font-size: 2.25rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .board {
+        flex-direction: column;
+        gap: 0;
+        padding: 0 0.75rem;
+        margin: 0.75rem auto 1.5rem;
+    }
+
+    .column {
+        border-radius: var(--radius);
+        padding: 1rem;
+    }
+
+    .column-header h2 {
+        font-size: 1.7rem;
+    }
+
+    .avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 1.3rem;
+    }
+
+    /* Divider horizontal on mobile */
+    .divider {
+        flex-direction: row;
+        padding: 0.75rem 0;
+    }
+
+    .divider-line {
+        width: 60px;
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--border), transparent);
+    }
+
+    .note-delete {
+        opacity: 0.4;
+    }
+}
+
+@media (max-width: 380px) {
+    .logo {
+        font-size: 2rem;
+    }
+
+    .column {
+        padding: 0.75rem;
+    }
+
+    .note-item {
+        padding: 0.55rem 0.6rem;
+    }
+}
+
+/* ===========================
+   LOADING SHIMMER
+   ========================= */
+
+.notes-list.loading::before {
+    content: '';
+    display: block;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--border-light) 25%, #fff 50%, var(--border-light) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ===========================
+   TOAST
+   ========================= */
+
+.toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 0.7rem 1.25rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-family: var(--font-body);
+    box-shadow: var(--shadow-lift);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    z-index: 100;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.toast.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
